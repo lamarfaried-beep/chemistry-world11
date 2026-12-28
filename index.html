@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شجرة الكيمياء | الكيمياء العضوية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal, Cairo & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b3b27 0%, #09170f 65%, #050c08 100%);
+      color: #162b1e;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+    }
+
+    /* Mobile App Frame */
+    .app-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0b2416 0%, #163321 38%, #213e2a 72%, #13281b 100%);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 450px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-frame {
+        min-height: calc(100vh - 32px);
+        border-radius: 36px;
+        border: 3px solid #2b4a36;
+      }
+    }
+
+    /* Organic Parchment Card */
+    .parchment-card {
+      background: linear-gradient(145deg, #f6ece0 0%, #ead8c3 55%, #e2ccb3 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1.5px solid rgba(255, 245, 232, 0.6);
+    }
+
+    .parchment-badge {
+      background: linear-gradient(135deg, #f7ede0 0%, #ead8c2 100%);
+      border-radius: 42% 58% 48% 52% / 56% 42% 58% 44%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Purple Pill Accent */
+    .purple-pill {
+      background: linear-gradient(135deg, #5e2c5c 0%, #3d1c3d 100%);
+      border: 1.5px solid rgba(224, 178, 224, 0.65);
+      box-shadow: 0 6px 18px rgba(45, 16, 45, 0.45), 0 0 12px rgba(173, 102, 173, 0.25);
+    }
+
+    /* Highlight Marker */
+    .marker-highlight {
+      background: linear-gradient(104deg, rgba(245, 200, 66, 0) 0.9%, rgba(245, 200, 66, 0.85) 2.4%, rgba(255, 224, 115, 0.75) 95%, rgba(245, 200, 66, 0) 98%);
+      padding: 0 6px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Glowing CTA Button */
+    .cta-glow-btn {
+      background: linear-gradient(180deg, #163623 0%, #0d2115 100%);
+      border: 2.5px solid #f7e3a1;
+      box-shadow: 0 0 18px rgba(245, 200, 66, 0.55), 0 0 36px rgba(245, 200, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-glow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 24px rgba(245, 200, 66, 0.75), 0 0 42px rgba(245, 200, 66, 0.35);
+    }
+
+    .cta-glow-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Page Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Float Animation */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .float-delay {
+      animation: gentleFloat 5.2s ease-in-out 1.2s infinite;
+    }
+
+    /* Drawer Menu */
+    .drawer-overlay {
+      background: rgba(5, 12, 8, 0.65);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, #102819 0%, #0b1c12 100%);
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    html[dir="rtl"] .drawer-panel.closed {
+      transform: translateX(100%);
+    }
+    html[dir="ltr"] .drawer-panel.closed {
+      transform: translateX(-100%);
+    }
+
+    /* High-Contrast Split Carbon Card */
+    .carbon-card-split {
+      background: #f5e6d3;
+      border: 1.5px solid rgba(255, 244, 224, 0.7);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .carbon-visual-box {
+      background: radial-gradient(circle at 45% 40%, #2a4932 0%, #142718 65%, #0a140d 100%);
+    }
+
+    /* Language Toggle Pill */
+    .lang-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(247, 227, 161, 0.45);
+      color: #f7e3a1;
+      transition: all 0.2s ease;
+    }
+    .lang-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #f7e3a1;
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      background: rgba(5, 14, 9, 0.72);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.25s ease;
+    }
+    .modal-card {
+      background: linear-gradient(155deg, #f8efe4 0%, #ecd9c3 100%);
+      border: 2px solid #f7e3a1;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease;
+    }
+
+    /* Rainy Geosmin Split Card */
+    .geosmin-left {
+      background: radial-gradient(circle at 30% 20%, #2c5234 0%, #162b1b 55%, #0c170f 100%);
+    }
+
+    /* Carousel Track */
+    .carousel-card {
+      background: linear-gradient(180deg, #f7efe4 0%, #ebdcc9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .carousel-card.focused {
+      transform: scale(1.04);
+      border: 2px solid #6b3869;
+      box-shadow: 0 6px 18px rgba(90, 45, 90, 0.28);
+    }
+
+    /* Atom Builder Buttons */
+    .atom-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .atom-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Small Tap Hint */
+    .tap-hint {
+      color: #e9decb;
+      opacity: 0.82;
+      font-size: 10.5px;
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame" id="appFrame">
+
+    <!-- Slide-out Navigation Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay fixed inset-0 z-50 opacity-0 pointer-events-none flex justify-start" style="max-width:430px; margin:0 auto;">
+      <div id="drawerPanel" class="drawer-panel closed w-64 h-full p-5 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-white/15">
+            <div class="flex items-center gap-2">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M14 5H22M15 5V13L8 27C7.2 28.6 8.3 30.5 10.1 30.5H25.9C27.7 30.5 28.8 28.6 28 27L21 13V5" stroke="#f2e5d5" stroke-width="2" stroke-linecap="round"/>
+                <path d="M11 22.5H25L27.5 27.5C27.9 28.3 27.3 29.2 26.4 29.2H9.6C8.7 29.2 8.1 28.3 8.5 27.5L11 22.5Z" fill="#b45db4"/>
+                <circle cx="15" cy="25.5" r="1.5" fill="#e9b8e9"/>
+                <circle cx="20.5" cy="27" r="1.2" fill="#e9b8e9"/>
+              </svg>
+              <span class="font-extrabold text-lg" data-i18n="appName">شجرة الكيمياء</span>
+            </div>
+            <button id="closeDrawerBtn" class="p-2 rounded-full hover:bg-white/10 transition" aria-label="Close menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <nav class="mt-6 space-y-3">
+            <button data-nav="home" class="drawer-nav-btn w-full text-start flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 transition font-bold">
+              <span>🏠</span>
+              <span data-i18n="navHome">الصفحة الرئيسية</span>
+            </button>
+            <button data-nav="explore" class="drawer-nav-btn w-full text-start flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/15 transition font-bold">
+              <span>✨</span>
+              <span data-i18n="navExplore">اكتشف المزيد</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="text-xs text-white/60 text-center border-t border-white/10 pt-3" data-i18n="drawerFooter">
+          الكيمياء العضوية • سرّ الحياة من حولنا
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Scientific Info Modal -->
+    <div id="infoModal" class="modal-backdrop fixed inset-0 z-50 opacity-0 pointer-events-none flex items-center justify-center p-4" style="max-width:430px; margin:0 auto;">
+      <div class="modal-card w-full max-w-[360px] rounded-3xl p-5 text-[#142a1d] relative scale-95" id="infoModalCard">
+        <button id="closeModalBtn" class="absolute top-3.5 end-3.5 w-8 h-8 rounded-full bg-[#3d1c3d]/10 hover:bg-[#3d1c3d]/20 text-[#3d1c3d] flex items-center justify-center font-bold transition" aria-label="Close">
+          ✕
+        </button>
+        <div class="flex items-center gap-2 mb-2">
+          <span id="modalIcon" class="text-2xl">🧪</span>
+          <div>
+            <h3 id="modalTitle" class="font-black text-lg text-[#0e2418] leading-tight">Title</h3>
+            <span id="modalFormula" class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-[#51234e] text-white mt-0.5" dir="ltr">Formula</span>
+          </div>
+        </div>
+        <p id="modalCategory" class="text-xs font-extrabold text-[#5a2b56] mb-2"></p>
+        <p id="modalDesc" class="text-sm font-semibold text-[#1b3022] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: HOME PAGE (الصفحة الرئيسية)         -->
+    <!-- ========================================== -->
+    <main id="page-home" class="page-view active">
+      <!-- Top Header Bar -->
+      <header class="flex items-center justify-between px-3 py-3 bg-[#0a1c12]/90 border-b border-white/10 sticky top-0 z-30 backdrop-blur-sm">
+        <button class="lang-toggle px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-extrabold shrink-0" aria-label="Switch Language">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span class="lang-label">EN</span>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+            <path d="M14 5H22M15 5V13L8 27C7.2 28.6 8.3 30.5 10.1 30.5H25.9C27.7 30.5 28.8 28.6 28 27L21 13V5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 22H25L27.4 27C27.9 28.1 27.1 29.3 25.9 29.3H10.1C8.9 29.3 8.1 28.1 8.6 27L11 22Z" fill="url(#flaskGrad1)"/>
+            <circle cx="15" cy="25" r="1.4" fill="#f3ccf3"/>
+            <circle cx="21" cy="26.5" r="1.1" fill="#f3ccf3"/>
+            <defs>
+              <linearGradient id="flaskGrad1" x1="18" y1="22" x2="18" y2="29.3" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c96ed1"/>
+                <stop offset="1" stop-color="#6e2c70"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1 class="text-white font-extrabold text-lg tracking-tight" data-i18n="appName">شجرة الكيمياء</h1>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20C4 11 11 4 20 4C20 13 13 20 4 20Z" fill="#6db33f"/>
+            <path d="M4 20C8 15 13 10 20 4" stroke="#2d5717" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <button class="open-drawer-btn p-2 rounded-xl text-[#e9decb] hover:bg-white/10 transition" aria-label="Open Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="relative px-4 pt-5 pb-6 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 18% 45%, rgba(164, 72, 179, 0.25) 0%, transparent 45%), radial-gradient(circle at 82% 30%, rgba(109, 179, 63, 0.16) 0%, transparent 40%);"></div>
+
+        <svg class="absolute top-3 left-3 w-20 h-20 opacity-15 pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" stroke="#e5d5e5" stroke-width="4"/>
+          <circle cx="50" cy="8" r="5" fill="#e5d5e5"/>
+          <circle cx="86" cy="29" r="5" fill="#e5d5e5"/>
+          <circle cx="86" cy="71" r="5" fill="#e5d5e5"/>
+          <circle cx="14" cy="71" r="5" fill="#e5d5e5"/>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-center">
+          <div class="parchment-badge relative px-7 py-5 text-center mx-auto max-w-[265px] w-full">
+            <svg class="absolute -top-4 left-6 w-9 h-9 -rotate-12" viewBox="0 0 36 36" fill="none">
+              <path d="M6 30C6 16 16 6 30 6C30 20 20 30 6 30Z" fill="#6db33f"/>
+              <path d="M6 30C12 22 20 14 30 6" stroke="#2d5717" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="absolute -bottom-2 right-5 w-8 h-8 rotate-90" viewBox="0 0 36 36" fill="none">
+              <path d="M6 30C6 16 16 6 30 6C30 20 20 30 6 30Z" fill="#4c8c2b"/>
+              <path d="M6 30C12 22 20 14 30 6" stroke="#224212" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="flex items-center justify-center gap-3">
+              <div class="text-start leading-tight">
+                <div class="text-[30px] font-black text-[#122b1c] tracking-tight" data-i18n="heroWord1">الكيمياء</div>
+                <div class="text-[30px] font-black text-[#122b1c] tracking-tight -mt-1" data-i18n="heroWord2">العضوية</div>
+              </div>
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,6 51,18 51,42 30,54 9,42 9,18" stroke="#5a2d5a" stroke-width="3.5" fill="none"/>
+                <polygon points="30,13 45,21.5 45,38.5 30,47 15,38.5 15,21.5" stroke="#5a2d5a" stroke-width="1.6" stroke-dasharray="14 6" fill="none"/>
+                <circle cx="30" cy="6" r="2.6" fill="#5a2d5a"/>
+                <circle cx="51" cy="18" r="2.6" fill="#5a2d5a"/>
+                <circle cx="9" cy="42" r="2.6" fill="#5a2d5a"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="absolute -left-2 bottom-0 w-20 float-delay opacity-95 pointer-events-none">
+            <svg viewBox="0 0 90 80" fill="none">
+              <line x1="45" y1="38" x2="22" y2="20" stroke="#c8c2b8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="45" y1="38" x2="72" y2="24" stroke="#c8c2b8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="45" y1="38" x2="36" y2="66" stroke="#c8c2b8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="45" y1="38" x2="70" y2="60" stroke="#c8c2b8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="22" cy="20" r="8" fill="url(#whiteBall)"/>
+              <circle cx="72" cy="24" r="7" fill="url(#whiteBall)"/>
+              <circle cx="36" cy="66" r="9" fill="url(#redBall)"/>
+              <circle cx="70" cy="60" r="6.5" fill="url(#whiteBall)"/>
+              <circle cx="45" cy="38" r="11" fill="url(#darkBall)"/>
+              <defs>
+                <radialGradient id="whiteBall" cx="35%" cy="30%" r="65%">
+                  <stop stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#cfc5b8"/>
+                </radialGradient>
+                <radialGradient id="darkBall" cx="35%" cy="30%" r="65%">
+                  <stop stop-color="#555555"/>
+                  <stop offset="1" stop-color="#111111"/>
+                </radialGradient>
+                <radialGradient id="redBall" cx="35%" cy="30%" r="65%">
+                  <stop stop-color="#ff6b6b"/>
+                  <stop offset="1" stop-color="#9c1616"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative z-20 flex justify-center -mt-2">
+          <div class="purple-pill relative px-5 py-1.5 rounded-full text-white font-bold text-xs sm:text-sm -rotate-1 text-center">
+            <span class="absolute -end-3 top-1 text-[#f3d9f3] text-xs">✦</span>
+            <span class="absolute -start-3 bottom-0 text-[#f3d9f3] text-xs">✧</span>
+            <span data-i18n="heroSubtitle">كيمياء الكربون... سرّ الحياة من حولنا!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Amazing Fact Card (الجرافيت والألماس) -->
+      <section class="px-4 mt-2">
+        <div class="relative pt-4">
+          <div class="absolute top-0 start-4 z-20 purple-pill px-4 py-1 rounded-full flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#f5c842]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span class="text-white font-extrabold text-sm" data-i18n="amazingFactTitle">معلومة مدهشة !</span>
+          </div>
+
+          <div class="parchment-card rounded-[26px] p-4 pt-6 flex items-center gap-3 cursor-pointer hover:brightness-[1.02] transition" id="diamondCard">
+            <div class="flex-1 text-start">
+              <p class="text-[#1a2e22] font-bold text-[12.5px] leading-relaxed" data-i18n-html="homeFactMain">
+                الرصاص الذي تكتب به وخاتم الألماس الأغلى في العالم يتكونان من <span class="marker-highlight font-black text-[#0f2418]">"نفس العنصر"</span> بالضبط وهو الكربون؛ الفرق الوحيد بين الجرافيت الهش الرخيص والألماس الذي لا يُكسر هو طريقة <strong class="text-[#51234e]">"صفّ" الذرات</strong>، فمجرد تغيير الهندسة المعمارية للذرات يحول مادة سوداء تترك أثراً على الورق إلى أصلب مادة طبيعية على وجه الأرض.
+              </p>
+              <svg class="w-32 h-3 mt-1.5" viewBox="0 0 120 12" fill="none">
+                <path d="M4 8C34 2 78 10 116 4" stroke="#6c316b" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Diamond SVG -->
+            <div class="w-24 h-24 shrink-0 relative flex flex-col items-center justify-center">
+              <div class="absolute inset-0 rounded-full" style="background: radial-gradient(circle, rgba(164,92,179,0.22) 0%, rgba(245,200,66,0.25) 55%, transparent 75%);"></div>
+              <svg class="w-20 h-20 relative z-10 float-slow" viewBox="0 0 100 100" fill="none">
+                <polygon points="50,12 78,34 50,82 22,34" fill="url(#diamondGrad)" stroke="#5a2d5a" stroke-width="2.5"/>
+                <polyline points="22,34 50,42 78,34" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"/>
+                <line x1="50" y1="12" x2="50" y2="82" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.7"/>
+                <polyline points="36,23 50,42 64,23" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.6"/>
+                <path d="M80 18L82 23L87 25L82 27L80 32L78 27L73 25L78 23L80 18Z" fill="#f5c842"/>
+                <defs>
+                  <linearGradient id="diamondGrad" x1="50" y1="12" x2="50" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#e9f5ff"/>
+                    <stop offset="0.5" stop-color="#b5d8f7"/>
+                    <stop offset="1" stop-color="#729ec9"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="text-[9px] font-black text-[#3d1c3d] bg-white/70 px-1.5 rounded-full -mt-1 z-10" dir="ltr">C (Graphite / Diamond)</span>
+            </div>
+          </div>
+          <p class="tap-hint" data-i18n="tapHintFact">💡 اضغط على البطاقة لقراءة معلومة إضافية حول الكربون</p>
+        </div>
+      </section>
+
+      <!-- "أين نجدها؟" Section -->
+      <section class="px-4 mt-5">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <svg class="w-7 h-5" viewBox="0 0 36 24" fill="none">
+            <path d="M2 18C8 6 20 2 34 6C26 16 14 22 2 18Z" fill="#6db33f"/>
+            <path d="M2 18C12 13 22 9 34 6" stroke="#234510" stroke-width="1.5"/>
+          </svg>
+          <div class="bg-[#0e2618] border border-[#4c8c2b]/60 text-white font-extrabold text-base px-6 py-1.5 rounded-full shadow-lg" data-i18n="whereTitle">
+            أين نجدها؟
+          </div>
+          <svg class="w-7 h-5 -scale-x-100" viewBox="0 0 36 24" fill="none">
+            <path d="M2 18C8 6 20 2 34 6C26 16 14 22 2 18Z" fill="#6db33f"/>
+            <path d="M2 18C12 13 22 9 34 6" stroke="#234510" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <!-- 1. الطعام -->
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="food">
+            <div class="w-full aspect-square rounded-xl bg-[#e3d2bc] flex items-center justify-center p-1">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <path d="M12 38C12 24 24 18 36 22C48 26 52 36 48 44C44 50 18 48 12 38Z" fill="#d9822b"/>
+                <path d="M22 23C20 31 20 39 22 44M32 21C30 30 30 39 33 46M42 25C40 32 41 40 42 45" stroke="#9e5312" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="48" cy="44" r="6" fill="#d93025"/>
+                <circle cx="46" cy="42" r="1" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5">
+              <span class="text-[11px]">🍴</span>
+              <span class="font-extrabold text-[10px] text-[#142a1d]" data-i18n="catFood">الطعام</span>
+            </div>
+          </div>
+
+          <!-- 2. العطور -->
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="perfume">
+            <div class="w-full aspect-square rounded-xl bg-[#e3d2bc] flex items-center justify-center p-1">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <rect x="25" y="10" width="14" height="8" rx="2" fill="#d4a76a"/>
+                <rect x="27" y="18" width="10" height="5" fill="#a87c47"/>
+                <rect x="16" y="23" width="32" height="30" rx="8" fill="#f3b6c6" stroke="#c97b92" stroke-width="2"/>
+                <rect x="20" y="29" width="24" height="19" rx="5" fill="#e58ca5" fill-opacity="0.7"/>
+                <path d="M22 28V44" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5">
+              <span class="text-[11px]">🧴</span>
+              <span class="font-extrabold text-[10px] text-[#142a1d]" data-i18n="catPerfume">العطور</span>
+            </div>
+          </div>
+
+          <!-- 3. الأدوية -->
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="medicine">
+            <div class="w-full aspect-square rounded-xl bg-[#e3d2bc] flex items-center justify-center p-1">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <g transform="rotate(-32 32 32)">
+                  <rect x="10" y="22" width="44" height="20" rx="10" fill="#ffffff" stroke="#d1c7bd" stroke-width="1.5"/>
+                  <path d="M10 32C10 26.5 14.5 22 20 22H32V42H20C14.5 42 10 37.5 10 32Z" fill="#e8437f"/>
+                  <path d="M17 26.5H27" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+                </g>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5">
+              <span class="text-[11px]">💊</span>
+              <span class="font-extrabold text-[10px] text-[#142a1d]" data-i18n="catMedicine">الأدوية</span>
+            </div>
+          </div>
+
+          <!-- 4. الوقود -->
+          <div class="where-card parchment-card rounded-2xl p-2 flex flex-col items-center justify-between hover:-translate-y-1 transition cursor-pointer" data-item="fuel">
+            <div class="w-full aspect-square rounded-xl bg-[#e3d2bc] flex items-center justify-center p-1">
+              <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                <path d="M18 46L34 22L44 26L48 20" stroke="#2f3532" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 26C48 26 54 34 54 39C54 42.3 51.3 45 48 45C44.7 45 42 42.3 42 39C42 34 48 26 48 26Z" fill="#f5b82e"/>
+                <circle cx="46" cy="39" r="1.5" fill="#fff6cf"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5">
+              <span class="text-[11px]">⛽</span>
+              <span class="font-extrabold text-[10px] text-[#142a1d]" data-i18n="catFuel">الوقود</span>
+            </div>
+          </div>
+        </div>
+        <p class="tap-hint" data-i18n="tapHintWhere">💡 اضغط على أي مثال (مثل الوقود أو الأدوية) لعرض معلومات أكثر</p>
+      </section>
+
+      <!-- Call-to-Action Button -->
+      <section class="relative px-4 mt-7 pb-6 flex items-center justify-center">
+        <svg class="w-20 h-20 absolute left-1 -bottom-3 opacity-90 float-slow pointer-events-none" viewBox="0 0 90 90" fill="none">
+          <polygon points="45,18 68,31 68,57 45,70 22,57 22,31" stroke="#c89cc8" stroke-width="5" fill="none"/>
+          <line x1="45" y1="18" x2="45" y2="6" stroke="#c89cc8" stroke-width="4"/>
+          <line x1="68" y1="31" x2="78" y2="24" stroke="#c89cc8" stroke-width="4"/>
+          <line x1="22" y1="57" x2="12" y2="64" stroke="#c89cc8" stroke-width="4"/>
+          <circle cx="45" cy="6" r="4.5" fill="#f2e5f2"/>
+          <circle cx="78" cy="24" r="4.5" fill="#f2e5f2"/>
+          <circle cx="12" cy="64" r="4.5" fill="#f2e5f2"/>
+        </svg>
+
+        <button id="goToExploreBtn" class="cta-glow-btn relative z-10 px-8 py-3 rounded-full flex items-center gap-3 text-white font-extrabold text-lg">
+          <span data-i18n="ctaExplore">اكتشف المزيد</span>
+          <svg class="w-5 h-5 fill-current -scale-x-100" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+
+        <svg class="w-16 h-16 absolute right-0 -bottom-4 opacity-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+          <path d="M10 54C10 30 30 10 54 10C54 34 34 54 10 54Z" fill="#5da134"/>
+          <path d="M10 54C24 40 38 26 54 10" stroke="#234510" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </section>
+
+      <!-- Purple School Footer Box (Page 1) -->
+      <footer class="mt-4 relative overflow-hidden pt-5 pb-6 px-5" style="background: linear-gradient(145deg, #4b254a 0%, #6b3b6a 42%, #1d3624 100%); border-top-left-radius: 36px; border-top-right-radius: 36px;">
+        <div class="flex flex-col items-end text-right">
+          <!-- Transparent SVG School Logo on Right -->
+          <div class="mb-2 inline-block">
+            <svg class="w-40 h-auto drop-shadow-md" viewBox="0 0 260 155" fill="none">
+              <!-- Top Book Pages -->
+              <path d="M128 38C105 18 76 12 52 14L56 22C78 20 104 26 128 42Z" fill="#188038"/>
+              <path d="M128 42C107 26 82 22 60 24L63 31C83 29 106 34 128 46Z" fill="#0f5c27"/>
+              <path d="M132 38C155 18 184 12 208 14L204 22C182 20 156 26 132 42Z" fill="#7ec8e3"/>
+              <path d="M132 42C153 26 178 22 200 24L197 31C177 29 154 34 132 46Z" fill="#1ca3a3"/>
+              <!-- Left Maroon Book Cover -->
+              <path d="M54 34C82 32 110 38 128 50V108C106 96 78 92 54 96Z" fill="#7c0a14"/>
+              <!-- Right Teal Book Cover -->
+              <path d="M206 34C178 32 150 38 132 50V108C154 96 182 92 206 96Z" fill="#0a4f54"/>
+              <!-- White Calligraphy "العربية" -->
+              <text x="130" y="76" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="28">العربية</text>
+              <!-- Arabic School Name -->
+              <text x="176" y="124" text-anchor="middle" fill="#f7e3a1" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">المدرسة العربية</text>
+              <text x="86" y="124" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">النموذجية</text>
+              <!-- English School Name -->
+              <text x="130" y="142" text-anchor="middle" fill="#e9decb" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.5">ALARABIYA AL NAMOTHJIA SCHOOL</text>
+            </svg>
+          </div>
+
+          <p class="text-white font-extrabold text-[13px] leading-relaxed" data-i18n-html="schoolCredits">
+            عمل الطالبة <span class="text-[#f7e3a1]">لمار فريد</span> – الصف الثاني عشر<br />
+            بإشراف المعلمة <span class="text-[#f7e3a1]">نهاد سلامة</span>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: EXPLORE MORE PAGE (اكتشف المزيد)    -->
+    <!-- ========================================== -->
+    <main id="page-explore" class="page-view">
+      <!-- Top Header Bar -->
+      <header class="flex items-center justify-between px-3 py-3 bg-[#0a1c12]/90 border-b border-white/10 sticky top-0 z-30 backdrop-blur-sm">
+        <div class="flex items-center gap-1.5">
+          <button id="backToHomeBtn" class="w-8 h-8 rounded-full bg-[#193826] border border-[#6db33f]/50 flex items-center justify-center text-[#f2e5d5] hover:bg-[#234d34] transition" aria-label="Back to Home">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="lang-toggle px-2 py-1 rounded-full flex items-center gap-1 text-[11px] font-extrabold shrink-0" aria-label="Switch Language">
+            <span class="lang-label">EN</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+            <path d="M14 5H22M15 5V13L8 27C7.2 28.6 8.3 30.5 10.1 30.5H25.9C27.7 30.5 28.8 28.6 28 27L21 13V5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 22H25L27.4 27C27.9 28.1 27.1 29.3 25.9 29.3H10.1C8.9 29.3 8.1 28.1 8.6 27L11 22Z" fill="#b45db4"/>
+          </svg>
+          <span class="text-white font-extrabold text-base" data-i18n="appName">شجرة الكيمياء</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20C4 11 11 4 20 4C20 13 13 20 4 20Z" fill="#6db33f"/>
+          </svg>
+        </div>
+
+        <button class="open-drawer-btn p-2 rounded-xl text-[#e9decb] hover:bg-white/10 transition" aria-label="Open Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Compact Hero Section -->
+      <section class="relative px-4 pt-4 pb-3 flex flex-col items-center">
+        <div class="relative flex items-center justify-center w-full">
+          <div class="parchment-badge px-6 py-2.5 flex items-center gap-2.5 z-10">
+            <span class="text-[#122b1c] font-black text-xl" data-i18n="heroFullTitle">الكيمياء العضوية</span>
+            <svg class="w-8 h-8" viewBox="0 0 60 60" fill="none">
+              <polygon points="30,6 51,18 51,42 30,54 9,42 9,18" stroke="#5a2d5a" stroke-width="4" fill="none"/>
+              <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#5a2d5a" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="purple-pill px-6 py-1 rounded-full text-white font-extrabold text-sm -mt-2 z-20" data-i18n="ctaExplore">
+          اكتشف المزيد
+        </div>
+      </section>
+
+      <!-- Card 1: لماذا الكربون فريد؟ -->
+      <section class="px-4 mt-3">
+        <div class="carbon-card-split rounded-[24px] grid grid-cols-12 items-stretch">
+          <div class="col-span-7 bg-[#f5e6d3] p-3.5 text-start flex flex-col justify-center">
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <svg class="w-5 h-5 text-[#51234e] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="2.5" fill="#51234e"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+              </svg>
+              <h2 class="text-[#0e2418] font-black text-[15px] leading-tight" data-i18n="carbonTitle">لماذا الكربون فريد؟</h2>
+            </div>
+            <p class="text-[#1b3022] font-bold text-[11.5px] leading-relaxed" data-i18n="carbonDesc">
+              لأن ذرة الكربون تمتلك 4 إلكترونات تكافؤ، فتكوّن أربع روابط تساهمية قوية ومتنوعة تشكل سلاسل وحلقات وتركيبات معقدة.
+            </p>
+          </div>
+
+          <div class="col-span-5 carbon-visual-box p-2 relative flex items-center justify-center">
+            <svg class="w-24 h-24" viewBox="0 0 120 120" fill="none">
+              <line x1="60" y1="60" x2="60" y2="18" stroke="#e2dad0" stroke-width="5"/>
+              <line x1="60" y1="60" x2="22" y2="86" stroke="#e2dad0" stroke-width="5"/>
+              <line x1="60" y1="60" x2="98" y2="86" stroke="#e2dad0" stroke-width="5"/>
+              <line x1="60" y1="60" x2="92" y2="34" stroke="#e2dad0" stroke-width="4" stroke-opacity="0.8"/>
+              <circle cx="60" cy="18" r="10" fill="url(#whiteBall)"/>
+              <circle cx="22" cy="86" r="10" fill="url(#whiteBall)"/>
+              <circle cx="98" cy="86" r="10" fill="url(#whiteBall)"/>
+              <circle cx="92" cy="34" r="8" fill="url(#whiteBall)"/>
+              <circle cx="60" cy="60" r="16" fill="url(#darkBall)"/>
+              <text x="60" y="66" text-anchor="middle" fill="#ffffff" font-weight="900" font-size="18">C</text>
+            </svg>
+            <span class="absolute top-2 end-2 bg-[#51234e] border border-[#e0b2e0]/60 text-white text-[9.5px] font-extrabold px-2 py-0.5 rounded-full shadow-md" data-i18n="fourBonds">
+              أربع روابط
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: معلومة مدهشة (الجيوسمين) -->
+      <section class="px-4 mt-5">
+        <div class="relative pt-3.5">
+          <div class="absolute top-0 start-4 z-20 purple-pill px-4 py-1 rounded-full flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#f5c842]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span class="text-white font-extrabold text-xs" data-i18n="amazingFactTitle">معلومة مدهشة !</span>
+          </div>
+
+          <div class="rounded-[24px] overflow-hidden grid grid-cols-12 shadow-xl border border-white/25">
+            <div class="col-span-7 bg-[#f5e6d3] p-3.5 pt-6 text-start">
+              <div class="flex items-start gap-1.5">
+                <svg class="w-7 h-7 shrink-0 text-[#51234e]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.5 14C4.57 14 3 12.43 3 10.5C3 8.71 4.35 7.24 6.08 7.03C6.58 4.73 8.63 3 11.1 3C13.92 3 16.2 5.28 16.2 8.1C16.2 8.21 16.19 8.32 16.18 8.43C17.78 8.79 19 10.22 19 11.95C19 13.91 17.41 15.5 15.45 15.5H6.5V14Z"/>
+                  <path d="M8 18L7 20M12 18L11 20M16 18L15 20" stroke="#51234e" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p class="text-[#1a2e22] font-bold text-[11px] leading-relaxed" data-i18n-html="geosminDesc">
+                  رائحة التراب بعد المطر سببها مركّب عضوي اسمه <strong class="text-[#3d1c3d]">الجيوسمين</strong> (C₁₂H₂₂O)، تنتجه كائنات دقيقة في التربة، وأنوفنا تستطيع اكتشافه حتى بتركيز أقل من
+                  <span class="marker-highlight font-black mt-1">جزء واحد في التريليون!</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="col-span-5 geosmin-left p-3 flex flex-col items-center justify-center relative">
+              <div class="w-24 h-24 rounded-full bg-[#132919]/90 border-2 border-[#a879a8]/70 flex flex-col items-center justify-center shadow-lg">
+                <svg class="w-16 h-10" viewBox="0 0 80 50" fill="none" stroke="#e9e9e9" stroke-width="2.2">
+                  <polygon points="18,16 32,8 46,16 46,32 32,40 18,32"/>
+                  <polyline points="46,16 60,10 72,18"/>
+                  <circle cx="60" cy="10" r="2" fill="#e9e9e9"/>
+                </svg>
+                <span class="text-white font-extrabold text-[11px] leading-tight" data-i18n="geosminName">الجيوسمين</span>
+                <span class="text-[#d9c9d9] text-[9px]" dir="ltr">C₁₂H₂₂O</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: أمثلة لجزيئات عضوية مهمة (Carousel) -->
+      <section class="px-4 mt-6">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <svg class="w-6 h-4" viewBox="0 0 36 24" fill="none"><path d="M2 18C8 6 20 2 34 6C26 16 14 22 2 18Z" fill="#6db33f"/></svg>
+          <div class="purple-pill px-4 py-1.5 rounded-full flex items-center gap-1.5 text-white font-extrabold text-xs sm:text-sm">
+            <span>🧪</span>
+            <span data-i18n="examplesTitle">أمثلة لجزيئات عضوية مهمة</span>
+          </div>
+          <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 36 24" fill="none"><path d="M2 18C8 6 20 2 34 6C26 16 14 22 2 18Z" fill="#6db33f"/></svg>
+        </div>
+
+        <div class="parchment-card rounded-[24px] p-3 relative">
+          <div class="flex items-center justify-between gap-1.5">
+            <button id="prevMolBtn" class="w-7 h-7 rounded-full bg-[#3d253d]/15 hover:bg-[#3d253d]/30 text-[#3d1c3d] flex items-center justify-center font-black shrink-0 transition" aria-label="Previous">
+              &#8250;
+            </button>
+
+            <div class="grid grid-cols-3 gap-2 flex-1">
+              <div class="carousel-card rounded-2xl p-2 flex flex-col items-center text-center cursor-pointer" data-mol-index="0">
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,12 50,22 50,42 32,52 14,42 14,22" stroke="#1f2421" stroke-width="3.5"/>
+                  <polygon points="32,18 45,25.5 45,38.5 32,46 19,38.5 19,25.5" stroke="#5a2d5a" stroke-width="2" stroke-dasharray="10 4"/>
+                  <circle cx="32" cy="12" r="3.5" fill="#1f2421"/><circle cx="50" cy="22" r="3.5" fill="#1f2421"/>
+                  <circle cx="50" cy="42" r="3.5" fill="#1f2421"/><circle cx="32" cy="52" r="3.5" fill="#1f2421"/>
+                  <circle cx="14" cy="42" r="3.5" fill="#1f2421"/><circle cx="14" cy="22" r="3.5" fill="#1f2421"/>
+                </svg>
+                <span class="font-extrabold text-[10px] text-[#142a1d] mt-1" data-i18n="molBenzene">⬡ البنزين</span>
+                <span class="text-[9px] text-[#51234e] font-bold" dir="ltr">C₆H₆</span>
+              </div>
+
+              <div class="carousel-card focused rounded-2xl p-2 flex flex-col items-center text-center cursor-pointer" data-mol-index="1">
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" stroke="#1f2421" stroke-width="2.6">
+                  <polygon points="10,36 18,30 26,36 26,46 18,52 10,46"/>
+                  <polygon points="26,36 34,30 42,36 42,46 34,52 26,46"/>
+                  <polygon points="34,30 42,24 50,30 50,40 42,46 34,36"/>
+                  <line x1="50" y1="30" x2="58" y2="22" stroke="#d93025" stroke-width="3"/>
+                  <circle cx="10" cy="46" r="2.8" fill="#d93025" stroke="none"/>
+                </svg>
+                <span class="font-extrabold text-[10px] text-[#142a1d] mt-1" data-i18n="molCholesterol">💗 الكوليسترول</span>
+                <span class="text-[9px] text-[#51234e] font-bold" dir="ltr">C₂₇H₄₆O</span>
+              </div>
+
+              <div class="carousel-card rounded-2xl p-2 flex flex-col items-center text-center cursor-pointer" data-mol-index="2">
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                  <polygon points="18,22 30,15 42,22 42,36 30,43 18,36" stroke="#1f2421" stroke-width="2.6"/>
+                  <polygon points="42,22 52,26 52,36 42,36" stroke="#1f2421" stroke-width="2.6"/>
+                  <circle cx="30" cy="15" r="3.5" fill="#2563eb"/><circle cx="42" cy="22" r="3.5" fill="#2563eb"/>
+                  <circle cx="18" cy="36" r="3.5" fill="#d93025"/><circle cx="42" cy="36" r="3.5" fill="#2563eb"/>
+                </svg>
+                <span class="font-extrabold text-[10px] text-[#142a1d] mt-1" data-i18n="molCaffeine">☕ الكافيين</span>
+                <span class="text-[9px] text-[#51234e] font-bold" dir="ltr">C₈H₁₀N₄O₂</span>
+              </div>
+            </div>
+
+            <button id="nextMolBtn" class="w-7 h-7 rounded-full bg-[#3d253d]/15 hover:bg-[#3d253d]/30 text-[#3d1c3d] flex items-center justify-center font-black shrink-0 transition" aria-label="Next">
+              &#8249;
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5 mt-2.5" id="carouselDots">
+            <span class="w-2 h-2 rounded-full bg-[#5a2d5a]/30 cursor-pointer transition" data-dot="0"></span>
+            <span class="w-4 h-2 rounded-full bg-[#5a2d5a] cursor-pointer transition" data-dot="1"></span>
+            <span class="w-2 h-2 rounded-full bg-[#5a2d5a]/30 cursor-pointer transition" data-dot="2"></span>
+          </div>
+        </div>
+        <p class="tap-hint" data-i18n="tapHintMols">💡 اضغط على أي جزيء لعرض تفاصيله العلمية</p>
+      </section>
+
+      <!-- Section: ابنِ جزيئك (Interactive Molecule Builder) -->
+      <section class="px-4 mt-6">
+        <div class="flex justify-center -mb-3 relative z-10">
+          <div class="purple-pill px-5 py-1.5 rounded-full text-white font-extrabold text-sm flex items-center gap-1.5">
+            <span>⚛️</span>
+            <span data-i18n="builderTitle">ابنِ جزيئك!</span>
+          </div>
+        </div>
+
+        <div class="parchment-card rounded-[24px] p-4 pt-6 text-center">
+          <p class="text-[11.5px] font-bold text-[#1b3022] mb-3" data-i18n-html="builderSubtitle">
+            اختر ذرات الكربون (C) والهيدروجين (H) والأكسجين (O) وحاول تكوين <span class="marker-highlight">الميثان (CH₄)</span> أو <span class="marker-highlight">الإيثانول (C₂H₆O)</span>!
+          </p>
+
+          <div class="flex items-center justify-center gap-3 mb-3">
+            <button id="addC" class="atom-btn w-12 h-12 rounded-full bg-[#1f2421] text-white font-black text-lg shadow-lg border-2 border-[#e0d4c3] flex flex-col items-center justify-center leading-none">
+              <span>C</span>
+              <span class="text-[9px] font-normal text-white/75">+1</span>
+            </button>
+            <button id="addH" class="atom-btn w-12 h-12 rounded-full bg-white text-[#1f2421] font-black text-lg shadow-lg border-2 border-[#b5a593] flex flex-col items-center justify-center leading-none">
+              <span>H</span>
+              <span class="text-[9px] font-normal text-gray-500">+1</span>
+            </button>
+            <button id="addO" class="atom-btn w-12 h-12 rounded-full bg-[#d93025] text-white font-black text-lg shadow-lg border-2 border-[#f7c8c4] flex flex-col items-center justify-center leading-none">
+              <span>O</span>
+              <span class="text-[9px] font-normal text-white/85">+1</span>
+            </button>
+          </div>
+
+          <div class="bg-[#122b1c] text-[#f7e3a1] rounded-2xl py-2.5 px-4 mb-3 flex items-center justify-between shadow-inner">
+            <span class="text-xs font-bold text-white/80" data-i18n="yourFormula">صيغتك الحالية:</span>
+            <span id="builtFormula" class="text-xl font-black tracking-wider" dir="ltr">—</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mb-3">
+            <button id="checkMolBtn" class="flex-1 bg-[#51234e] hover:bg-[#692f65] text-white font-extrabold text-xs py-2 rounded-xl shadow transition" data-i18n="checkBtn">
+              تحقق من الجزيء ✨
+            </button>
+            <button id="resetMolBtn" class="px-4 bg-[#d9c7b2] hover:bg-[#c9b49c] text-[#142a1d] font-extrabold text-xs py-2 rounded-xl transition" data-i18n="resetBtn">
+              مسح
+            </button>
+          </div>
+
+          <div id="builderFeedback" class="hidden rounded-xl p-2.5 text-xs font-bold leading-relaxed"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: تطبيقات في حياتنا -->
+      <section class="px-4 mt-6">
+        <div class="flex justify-center -mb-3 relative z-10">
+          <div class="purple-pill px-5 py-1 rounded-full text-white font-extrabold text-sm flex items-center gap-1.5">
+            <span>🎯</span>
+            <span data-i18n="appsTitle">تطبيقات في حياتنا</span>
+          </div>
+        </div>
+
+        <div class="parchment-card rounded-[24px] px-2 pt-6 pb-4 grid grid-cols-5 divide-x divide-[#c8b59e] text-center" id="appsGrid">
+          <div class="px-1 flex flex-col items-center gap-1.5">
+            <span class="text-2xl">⛽</span>
+            <span class="text-[9.5px] font-extrabold text-[#142a1d] leading-tight" data-i18n="appFuel">مصادر الطاقة (الوقود)</span>
+          </div>
+          <div class="px-1 flex flex-col items-center gap-1.5">
+            <span class="text-2xl">♻️</span>
+            <span class="text-[9.5px] font-extrabold text-[#142a1d] leading-tight" data-i18n="appPlastic">صناعة البلاستيك</span>
+          </div>
+          <div class="px-1 flex flex-col items-center gap-1.5">
+            <span class="text-2xl">🍴</span>
+            <span class="text-[9.5px] font-extrabold text-[#142a1d] leading-tight" data-i18n="appFood">المضافات الغذائية</span>
+          </div>
+          <div class="px-1 flex flex-col items-center gap-1.5">
+            <span class="text-2xl">🧴</span>
+            <span class="text-[9.5px] font-extrabold text-[#142a1d] leading-tight" data-i18n="appPerfume">إنتاج العطور</span>
+          </div>
+          <div class="px-1 flex flex-col items-center gap-1.5">
+            <span class="text-2xl">💊</span>
+            <span class="text-[9.5px] font-extrabold text-[#142a1d] leading-tight" data-i18n="appMedicine">صناعة الأدوية</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Return Home Button -->
+      <div class="px-4 mt-6 flex justify-center">
+        <button id="backHomeBottomBtn" class="cta-glow-btn px-7 py-2.5 rounded-full flex items-center gap-2 text-white font-extrabold text-sm">
+          <span>🏠</span>
+          <span data-i18n="backHomeBtn">الرجوع إلى الصفحة الرئيسية</span>
+        </button>
+      </div>
+
+      <!-- Purple School Footer Box (Page 2) -->
+      <footer class="mt-6 relative overflow-hidden pt-5 pb-6 px-5" style="background: linear-gradient(145deg, #4b254a 0%, #6b3b6a 42%, #1d3624 100%); border-top-left-radius: 36px; border-top-right-radius: 36px;">
+        <div class="flex flex-col items-end text-right">
+          <div class="mb-2 inline-block">
+            <svg class="w-40 h-auto drop-shadow-md" viewBox="0 0 260 155" fill="none">
+              <path d="M128 38C105 18 76 12 52 14L56 22C78 20 104 26 128 42Z" fill="#188038"/>
+              <path d="M128 42C107 26 82 22 60 24L63 31C83 29 106 34 128 46Z" fill="#0f5c27"/>
+              <path d="M132 38C155 18 184 12 208 14L204 22C182 20 156 26 132 42Z" fill="#7ec8e3"/>
+              <path d="M132 42C153 26 178 22 200 24L197 31C177 29 154 34 132 46Z" fill="#1ca3a3"/>
+              <path d="M54 34C82 32 110 38 128 50V108C106 96 78 92 54 96Z" fill="#7c0a14"/>
+              <path d="M206 34C178 32 150 38 132 50V108C154 96 182 92 206 96Z" fill="#0a4f54"/>
+              <text x="130" y="76" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="900" font-size="28">العربية</text>
+              <text x="176" y="124" text-anchor="middle" fill="#f7e3a1" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">المدرسة العربية</text>
+              <text x="86" y="124" text-anchor="middle" fill="#ffffff" font-family="Cairo, Tajawal, sans-serif" font-weight="800" font-size="13.5">النموذجية</text>
+              <text x="130" y="142" text-anchor="middle" fill="#e9decb" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.5">ALARABIYA AL NAMOTHJIA SCHOOL</text>
+            </svg>
+          </div>
+
+          <p class="text-white font-extrabold text-[13px] leading-relaxed" data-i18n-html="schoolCredits">
+            عمل الطالبة <span class="text-[#f7e3a1]">لمار فريد</span> – الصف الثاني عشر<br />
+            بإشراف المعلمة <span class="text-[#f7e3a1]">نهاد سلامة</span>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <script>
+    let currentLang = 'ar';
+
+    const i18n = {
+      ar: {
+        appName: 'شجرة الكيمياء',
+        navHome: 'الصفحة الرئيسية',
+        navExplore: 'اكتشف المزيد',
+        drawerFooter: 'الكيمياء العضوية • سرّ الحياة من حولنا',
+        heroWord1: 'الكيمياء',
+        heroWord2: 'العضوية',
+        heroFullTitle: 'الكيمياء العضوية',
+        heroSubtitle: 'كيمياء الكربون... سرّ الحياة من حولنا!',
+        amazingFactTitle: 'معلومة مدهشة !',
+        homeFactMain: 'الرصاص الذي تكتب به وخاتم الألماس الأغلى في العالم يتكونان من <span class="marker-highlight font-black text-[#0f2418]">"نفس العنصر"</span> بالضبط وهو الكربون؛ الفرق الوحيد بين الجرافيت الهش الرخيص والألماس الذي لا يُكسر هو طريقة <strong class="text-[#51234e]">"صفّ" الذرات</strong>، فمجرد تغيير الهندسة المعمارية للذرات يحول مادة سوداء تترك أثراً على الورق إلى أصلب مادة طبيعية على وجه الأرض.',
+        tapHintFact: '💡 اضغط على البطاقة لقراءة معلومة إضافية حول الكربون',
+        whereTitle: 'أين نجدها؟',
+        tapHintWhere: '💡 اضغط على أي مثال (مثل الوقود أو الأدوية) لعرض معلومات أكثر',
+        tapHintMols: '💡 اضغط على أي جزيء لعرض تفاصيله العلمية',
+        catFood: 'الطعام',
+        catPerfume: 'العطور',
+        catMedicine: 'الأدوية',
+        catFuel: 'الوقود',
+        ctaExplore: 'اكتشف المزيد',
+        backHomeBtn: 'الرجوع إلى الصفحة الرئيسية',
+        carbonTitle: 'لماذا الكربون فريد؟',
+        carbonDesc: 'لأن ذرة الكربون تمتلك 4 إلكترونات تكافؤ، فتكوّن أربع روابط تساهمية قوية ومتنوعة تشكل سلاسل وحلقات وتركيبات معقدة.',
+        fourBonds: 'أربع روابط',
+        geosminName: 'الجيوسمين',
+        geosminDesc: 'رائحة التراب بعد المطر سببها مركّب عضوي اسمه <strong class="text-[#3d1c3d]">الجيوسمين</strong> (C₁₂H₂₂O)، تنتجه كائنات دقيقة في التربة، وأنوفنا تستطيع اكتشافه حتى بتركيز أقل من <span class="marker-highlight font-black mt-1">جزء واحد في التريليون!</span>',
+        examplesTitle: 'أمثلة لجزيئات عضوية مهمة',
+        molBenzene: '⬡ البنزين',
+        molCholesterol: '💗 الكوليسترول',
+        molCaffeine: '☕ الكافيين',
+        builderTitle: 'ابنِ جزيئك!',
+        builderSubtitle: 'اختر ذرات الكربون (C) والهيدروجين (H) والأكسجين (O) وحاول تكوين <span class="marker-highlight">الميثان (CH₄)</span> أو <span class="marker-highlight">الإيثانول (C₂H₆O)</span>!',
+        yourFormula: 'صيغتك الحالية:',
+        checkBtn: 'تحقق من الجزيء ✨',
+        resetBtn: 'مسح',
+        appsTitle: 'تطبيقات في حياتنا',
+        appFuel: 'مصادر الطاقة (الوقود)',
+        appPlastic: 'صناعة البلاستيك',
+        appFood: 'المضافات الغذائية',
+        appPerfume: 'إنتاج العطور',
+        appMedicine: 'صناعة الأدوية',
+        schoolCredits: 'عمل الطالبة <span class="text-[#f7e3a1]">لمار فريد</span> – الصف الثاني عشر<br />بإشراف المعلمة <span class="text-[#f7e3a1]">نهاد سلامة</span>'
+      },
+      en: {
+        appName: 'Chemistry Tree',
+        navHome: 'Home Page',
+        navExplore: 'Discover More',
+        drawerFooter: 'Organic Chemistry • The Secret of Life',
+        heroWord1: 'Organic',
+        heroWord2: 'Chemistry',
+        heroFullTitle: 'Organic Chemistry',
+        heroSubtitle: 'The Chemistry of Carbon... The Secret of Life!',
+        amazingFactTitle: 'Amazing Fact!',
+        homeFactMain: 'The pencil lead you write with and the most expensive diamond ring are made of the <span class="marker-highlight font-black text-[#0f2418]">"exact same element"</span> — Carbon! The only difference between soft graphite and unbreakable diamond is how the atoms are <strong class="text-[#51234e]">arranged</strong>.',
+        tapHintFact: '💡 Tap this card for extra info about Carbon allotropes',
+        whereTitle: 'Where Do We Find It?',
+        tapHintWhere: '💡 Tap any example (like Fuel or Medicine) for more info',
+        tapHintMols: '💡 Tap any molecule for scientific details',
+        catFood: 'Food',
+        catPerfume: 'Perfumes',
+        catMedicine: 'Medicine',
+        catFuel: 'Fuel',
+        ctaExplore: 'Discover More',
+        backHomeBtn: 'Back to Home Page',
+        carbonTitle: 'Why is Carbon Unique?',
+        carbonDesc: 'Carbon has 4 valence electrons, allowing it to form four strong covalent bonds and build chains, rings, and complex structures.',
+        fourBonds: 'Four Bonds',
+        geosminName: 'Geosmin',
+        geosminDesc: 'The smell of rain on soil comes from an organic compound called <strong class="text-[#3d1c3d]">Geosmin</strong> (C₁₂H₂₂O), produced by soil microbes. Humans can detect it at under <span class="marker-highlight font-black mt-1">1 part per trillion!</span>',
+        examplesTitle: 'Important Organic Molecules',
+        molBenzene: '⬡ Benzene',
+        molCholesterol: '💗 Cholesterol',
+        molCaffeine: '☕ Caffeine',
+        builderTitle: 'Build Your Molecule!',
+        builderSubtitle: 'Pick Carbon (C), Hydrogen (H), and Oxygen (O) atoms to build <span class="marker-highlight">Methane (CH₄)</span> or <span class="marker-highlight">Ethanol (C₂H₆O)</span>!',
+        yourFormula: 'Your Formula:',
+        checkBtn: 'Check Molecule ✨',
+        resetBtn: 'Reset',
+        appsTitle: 'Applications in Our Lives',
+        appFuel: 'Energy (Fuel)',
+        appPlastic: 'Plastics',
+        appFood: 'Food Additives',
+        appPerfume: 'Perfumes',
+        appMedicine: 'Medicine',
+        schoolCredits: 'By student <span class="text-[#f7e3a1]">Lamar Farid</span> – Grade 12<br />Supervised by <span class="text-[#f7e3a1]">Ms. Nihad Salama</span>'
+      }
+    };
+
+    const modalData = {
+      diamond: {
+        icon: '💎',
+        formula: 'C',
+        ar: { title: 'الجرافيت والألماس (التآصل)', cat: 'هندسة ذرات الكربون', desc: 'في الجرافيت ترتبط ذرات الكربون على شكل طبقات سداسية رقيقة يسهل انزلاقها فوق بعضها، أما في الألماس فترتبط كل ذرة بأربع ذرات أخرى في شبكة ثلاثية الأبعاد شديدة الصلابة.' },
+        en: { title: 'Graphite & Diamond (Allotropes)', cat: 'Carbon Geometry', desc: 'In graphite, carbon atoms form slippery hexagonal sheets. In diamond, each carbon forms a rigid 3D tetrahedral network, making it the hardest natural substance.' }
+      },
+      food: {
+        icon: '🍴',
+        formula: 'C₆H₁₂O₆',
+        ar: { title: 'الجلوكوز (في الطعام)', cat: 'الكربوهيدرات العضوية', desc: 'السكر البسيط الأساسي الذي يمد خلايا الجسم بالطاقة، ويوجد في الخبز والفواكه والعسل.' },
+        en: { title: 'Glucose (in Food)', cat: 'Carbohydrate', desc: 'The primary simple sugar that powers living cells, commonly found in fruits, bread, and honey.' }
+      },
+      perfume: {
+        icon: '🧴',
+        formula: 'C₁₀H₁₈O',
+        ar: { title: 'اللينالول والإسترات', cat: 'مركبات عطرية', desc: 'مركبات عضوية طبيعية توجد في اللافندر والحمضيات وتمنح العطور روائحها المميزة.' },
+        en: { title: 'Linalool & Esters', cat: 'Aromatic Compounds', desc: 'Volatile organic molecules found in lavender and citrus oils that give perfumes their pleasant scent.' }
+      },
+      medicine: {
+        icon: '💊',
+        formula: 'C₉H₈O₄',
+        ar: { title: 'الأسبرين', cat: 'مركب دوائي عضوي', desc: 'يُعد من أشهر المركبات العضوية الطبية ويُستخدم لتخفيف الألم وخفض الحرارة.' },
+        en: { title: 'Aspirin', cat: 'Pharmaceutical', desc: 'One of the most famous organic medicinal compounds, used to relieve pain and reduce fever.' }
+      },
+      fuel: {
+        icon: '⛽',
+        formula: 'C₈H₁₈',
+        ar: { title: 'الأوكتان (الوقود)', cat: 'هيدروكربونات', desc: 'يتكون من الكربون والهيدروجين فقط، ويُستخدم كمكوّن رئيسي في البنزين لتوليد الطاقة.' },
+        en: { title: 'Octane (Fuel)', cat: 'Hydrocarbon', desc: 'Composed strictly of carbon and hydrogen atoms, serving as a key energy component in gasoline.' }
+      },
+      mol0: {
+        icon: '⬡',
+        formula: 'C₆H₆',
+        ar: { title: 'البنزين العطري', cat: 'هيدروكربون حلقي', desc: 'حلقة سداسية مستوية من 6 ذرات كربون تُعد وحدة بنائية أساسية في صناعة الأصباغ والبلاستيك والأدوية.' },
+        en: { title: 'Benzene', cat: 'Aromatic Ring', desc: 'A flat hexagonal ring of 6 carbon atoms that serves as a vital building block for dyes, plastics, and medicines.' }
+      },
+      mol1: {
+        icon: '💗',
+        formula: 'C₂₇H₄₆O',
+        ar: { title: 'الكوليسترول', cat: 'دهون ستيرويدية', desc: 'جزيء عضوي ضروري لبناء أغشية الخلايا وتصنيع فيتامين د والهرمونات في جسم الإنسان.' },
+        en: { title: 'Cholesterol', cat: 'Steroid Lipid', desc: 'An essential organic molecule used to build cell membranes, vitamin D, and hormones in the human body.' }
+      },
+      mol2: {
+        icon: '☕',
+        formula: 'C₈H₁₀N₄O₂',
+        ar: { title: 'الكافيين', cat: 'قلويد طبيعي', desc: 'مركب عضوي منشط يوجد في القهوة والشاي والكاكاو، ويساعد على زيادة اليقظة والتركيز.' },
+        en: { title: 'Caffeine', cat: 'Natural Alkaloid', desc: 'A natural organic stimulant found in coffee, tea, and cacao that helps boost alertness and focus.' }
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+      document.querySelectorAll('.lang-label').forEach(el => {
+        el.textContent = isAr ? 'EN' : 'عربي';
+      });
+    }
+
+    document.querySelectorAll('.lang-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+    });
+
+    const infoModal = document.getElementById('infoModal');
+    const infoModalCard = document.getElementById('infoModalCard');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openInfoModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalFormula').textContent = data.formula;
+      document.getElementById('modalTitle').textContent = data[currentLang].title;
+      document.getElementById('modalCategory').textContent = data[currentLang].cat;
+      document.getElementById('modalDesc').textContent = data[currentLang].desc;
+
+      infoModal.classList.remove('pointer-events-none', 'opacity-0');
+      infoModal.classList.add('opacity-100');
+      infoModalCard.classList.remove('scale-95');
+      infoModalCard.classList.add('scale-100');
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.add('opacity-0', 'pointer-events-none');
+      infoModal.classList.remove('opacity-100');
+      infoModalCard.classList.add('scale-95');
+      infoModalCard.classList.remove('scale-100');
+    }
+
+    closeModalBtn.addEventListener('click', closeInfoModal);
+    infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfoModal(); });
+    document.getElementById('diamondCard').addEventListener('click', () => openInfoModal('diamond'));
+    document.querySelectorAll('.where-card').forEach(card => {
+      card.addEventListener('click', () => openInfoModal(card.getAttribute('data-item')));
+    });
+
+    const pageHome = document.getElementById('page-home');
+    const pageExplore = document.getElementById('page-explore');
+    const goToExploreBtn = document.getElementById('goToExploreBtn');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const backHomeBottomBtn = document.getElementById('backHomeBottomBtn');
+
+    function showPage(pageName) {
+      if (pageName === 'explore') {
+        pageHome.classList.remove('active');
+        setTimeout(() => {
+          pageHome.style.display = 'none';
+          pageExplore.style.display = 'block';
+          requestAnimationFrame(() => pageExplore.classList.add('active'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 120);
+      } else {
+        pageExplore.classList.remove('active');
+        setTimeout(() => {
+          pageExplore.style.display = 'none';
+          pageHome.style.display = 'block';
+          requestAnimationFrame(() => pageHome.classList.add('active'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 120);
+      }
+    }
+
+    goToExploreBtn.addEventListener('click', () => showPage('explore'));
+    backToHomeBtn.addEventListener('click', () => showPage('home'));
+    backHomeBottomBtn.addEventListener('click', () => showPage('home'));
+
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerPanel = document.getElementById('drawerPanel');
+    const openDrawerBtns = document.querySelectorAll('.open-drawer-btn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerNavBtns = document.querySelectorAll('.drawer-nav-btn');
+
+    function openDrawer() {
+      drawerOverlay.classList.remove('pointer-events-none', 'opacity-0');
+      drawerOverlay.classList.add('opacity-100');
+      drawerPanel.classList.remove('closed');
+    }
+
+    function closeDrawer() {
+      drawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+      drawerOverlay.classList.remove('opacity-100');
+      drawerPanel.classList.add('closed');
+    }
+
+    openDrawerBtns.forEach(btn => btn.addEventListener('click', openDrawer));
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', (e) => {
+      if (e.target === drawerOverlay) closeDrawer();
+    });
+
+    drawerNavBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-nav');
+        showPage(target);
+        closeDrawer();
+      });
+    });
+
+    let currentMolIndex = 1;
+    const molCards = document.querySelectorAll('[data-mol-index]');
+    const dotItems = document.querySelectorAll('[data-dot]');
+    const prevMolBtn = document.getElementById('prevMolBtn');
+    const nextMolBtn = document.getElementById('nextMolBtn');
+
+    function updateCarousel(index) {
+      currentMolIndex = (index + 3) % 3;
+      molCards.forEach((card, i) => {
+        card.classList.toggle('focused', i === currentMolIndex);
+      });
+      dotItems.forEach((dot, i) => {
+        if (i === currentMolIndex) {
+          dot.classList.remove('w-2', 'bg-[#5a2d5a]/30');
+          dot.classList.add('w-4', 'bg-[#5a2d5a]');
+        } else {
+          dot.classList.remove('w-4', 'bg-[#5a2d5a]');
+          dot.classList.add('w-2', 'bg-[#5a2d5a]/30');
+        }
+      });
+    }
+
+    prevMolBtn.addEventListener('click', () => updateCarousel(currentMolIndex - 1));
+    nextMolBtn.addEventListener('click', () => updateCarousel(currentMolIndex + 1));
+    molCards.forEach((card, i) => card.addEventListener('click', () => {
+      updateCarousel(i);
+      openInfoModal('mol' + i);
+    }));
+    dotItems.forEach((dot, i) => dot.addEventListener('click', () => updateCarousel(i)));
+
+    let atoms = { C: 0, H: 0, O: 0 };
+    const builtFormulaEl = document.getElementById('builtFormula');
+    const builderFeedbackEl = document.getElementById('builderFeedback');
+
+    function toSubscript(num) {
+      const subs = ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+      return String(num).split('').map(d => subs[d] || d).join('');
+    }
+
+    function updateBuiltFormula() {
+      let str = '';
+      if (atoms.C > 0) str += 'C' + (atoms.C > 1 ? toSubscript(atoms.C) : '');
+      if (atoms.H > 0) str += 'H' + (atoms.H > 1 ? toSubscript(atoms.H) : '');
+      if (atoms.O > 0) str += 'O' + (atoms.O > 1 ? toSubscript(atoms.O) : '');
+      builtFormulaEl.textContent = str || '—';
+      builderFeedbackEl.classList.add('hidden');
+    }
+
+    document.getElementById('addC').addEventListener('click', () => { if (atoms.C < 6) atoms.C++; updateBuiltFormula(); });
+    document.getElementById('addH').addEventListener('click', () => { if (atoms.H < 12) atoms.H++; updateBuiltFormula(); });
+    document.getElementById('addO').addEventListener('click', () => { if (atoms.O < 4) atoms.O++; updateBuiltFormula(); });
+
+    document.getElementById('resetMolBtn').addEventListener('click', () => {
+      atoms = { C: 0, H: 0, O: 0 };
+      updateBuiltFormula();
+    });
+
+    document.getElementById('checkMolBtn').addEventListener('click', () => {
+      const { C, H, O } = atoms;
+      builderFeedbackEl.classList.remove('hidden', 'bg-green-100', 'text-green-900', 'border-green-400', 'bg-amber-100', 'text-amber-900', 'border-amber-400');
+
+      if (C === 1 && H === 4 && O === 0) {
+        builderFeedbackEl.classList.add('bg-green-100', 'text-green-900', 'border', 'border-green-400');
+        builderFeedbackEl.innerHTML = currentLang === 'ar'
+          ? '🎉 أحسنت! لقد كوّنت <strong>الميثان (CH₄)</strong> — أبسط مركب عضوي والمكوّن الرئيسي للغاز الطبيعي!'
+          : '🎉 Great job! You built <strong>Methane (CH₄)</strong> — the simplest organic compound and main component of natural gas!';
+      } else if (C === 2 && H === 6 && O === 1) {
+        builderFeedbackEl.classList.add('bg-green-100', 'text-green-900', 'border', 'border-green-400');
+        builderFeedbackEl.innerHTML = currentLang === 'ar'
+          ? '🎉 رائع! لقد كوّنت <strong>الإيثانول (C₂H₆O)</strong> — كحول عضوي يُستخدم في التعقيم والمذيبات والوقود!'
+          : '🎉 Awesome! You built <strong>Ethanol (C₂H₆O)</strong> — an organic alcohol used in sanitizers, solvents, and fuels!';
+      } else if (C === 1 && H === 2 && O === 2) {
+        builderFeedbackEl.classList.add('bg-green-100', 'text-green-900', 'border', 'border-green-400');
+        builderFeedbackEl.innerHTML = currentLang === 'ar'
+          ? '🎉 ممتاز! لقد كوّنت <strong>حمض الفورميك (CH₂O₂)</strong> — الحمض الذي يفرزه النمل للدفاع عن نفسه!'
+          : '🎉 Excellent! You built <strong>Formic Acid (CH₂O₂)</strong> — the natural acid found in ant venom!';
+      } else if (C === 0 && H === 0 && O === 0) {
+        builderFeedbackEl.classList.add('bg-amber-100', 'text-amber-900', 'border', 'border-amber-400');
+        builderFeedbackEl.textContent = currentLang === 'ar'
+          ? 'اختر بعض الذرات أولاً ثم اضغط تحقق!'
+          : 'Select some atoms first, then tap Check!';
+      } else {
+        builderFeedbackEl.classList.add('bg-amber-100', 'text-amber-900', 'border', 'border-amber-400');
+        builderFeedbackEl.textContent = currentLang === 'ar'
+          ? 'حاول مرة أخرى! جرّب (C واحدة + 4 H) للميثان، أو (2 C + 6 H + O واحدة) للإيثانول.'
+          : 'Try again! Use (1 C + 4 H) for Methane, or (2 C + 6 H + 1 O) for Ethanol.';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+هاد ازبط شي نعتمدو
